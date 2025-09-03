@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOLON Marketing Funnel Strategy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            color: #667eea;
+        }
+
+        main {
+            margin-top: 80px;
+            padding: 2rem 0;
+        }
+
+        .hero {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .content-section h2 {
+            color: #667eea;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .content-section h3 {
+            color: #764ba2;
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem 0;
+        }
+
+        .funnel-stages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stage-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+            pointer-events: none;
+        }
+
+        .stage-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .stage-metrics {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f8f9ff;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar {
+            background: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 20px;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100%;
+            transition: width 1s ease;
+        }
+
+        .district-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .district-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+        }
+
+        .district-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .district-target {
+            font-size: 1.5rem;
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        .risk-level {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .risk-high { background: #e74c3c; }
+        .risk-medium { background: #f39c12; }
+        .risk-low { background: #27ae60; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero { padding: 2rem; }
+            .content-section { padding: 2rem; }
+            nav ul { gap: 1rem; }
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">FOLON</div>
+                <nav>
+                    <ul>
+                        <li><a href="#" onclick="showSection('overview')" class="active">Overview</a></li>
+                        <li><a href="#" onclick="showSection('funnel')">Marketing Funnel</a></li>
+                        <li><a href="#" onclick="showSection('targets')">Targets & Metrics</a></li>
+                        <li><a href="#" onclick="showSection('districts')">District Strategy</a></li>
+                        <li><a href="#" onclick="showSection('budget')">Budget & ROI</a></li>
+                        <li><a href="#" onclick="showSection('timeline')">Timeline</a></li>
+                        <li><a href="#" onclick="showSection('risks')">Risk Analysis</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="hero">
+                <h1>FOLON Marketing Funnel Strategy</h1>
+                <p>Comprehensive strategic framework for acquiring 33,250 app downloads and converting them into 14,150+ active users over 11 months (August 2025 - June 2026)</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <span class="stat-number">33,250</span>
+                        <span>App Downloads</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">17,700</span>
+                        <span>Registered Users</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">3,112</span>
+                        <span>Advisory Subscriptions</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">BDT 2.97M</span>
+                        <span>Total Investment</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overview Section -->
+            <section class="content-section active" id="overview">
+                <h2>Executive Summary</h2>
+                <p>The revised FOLON Marketing Funnel is a comprehensive strategic framework designed to acquire <strong>33,250 app downloads</strong> and convert them into <strong>14,150+ active users</strong> over an 11-month period with a total investment of <strong>BDT 2.97M</strong>.</p>
+                
+                <h3>Key Objectives</h3>
+                <ul>
+                    <li><strong>Primary Goal:</strong> 33,250 realistic app downloads</li>
+                    <li><strong>Secondary Goal:</strong> 17,700 registered users (53.2% conversion rate)</li>
+                    <li><strong>Tertiary Goal:</strong> 14,150+ active users (progressive growth from 200 to 2,400)</li>
+                    <li><strong>Revenue Goal:</strong> 3,112 advisory subscriptions with progressive monthly growth</li>
+                </ul>
+
+                <h3>Strategic Approach</h3>
+                <p>Focus on quality over quantity with higher conversion rates, improved user engagement, and sustainable growth patterns based on proven market research.</p>
+
+                <h3>Market Research Foundation</h3>
+                <div class="chart-container">
+                    <h4>Target Market Analysis</h4>
+                    <p><strong>Target Downloads:</strong> 33,250</p>
+                    <p><strong>Available Market:</strong> 1.74M smartphone users in operational areas</p>
+                    <p><strong>Market Penetration:</strong> 1.9% (realistic and sustainable)</p>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 1.9%;"></div>
+                    </div>
+                    <small>Market Penetration: 1.9% of available market</small>
+                </div>
+            </section>
+
+            <!-- Marketing Funnel Section -->
+            <section class="content-section" id="funnel">
+                <h2>5-Stage Marketing Funnel</h2>
+                <div class="funnel-stages">
+                    <div class="stage-card">
+                        <h4>Stage 1: REACH</h4>
+                        <p>Download Acquisition & Awareness</p>
+                        <div class="stage-metrics">
+                            <div class="metric">
+                                <span class="metric-value">33,250</span>
+                                <span>Downloads</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">BDT 1.19M</span>
+                                <span>Budget (40%)</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">BDT 36</span>
+                                <span>Avg CPA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stage-card">
+                        <h4>Stage 2: ACTIVATION</h4>
+                        <p>Registration & Profile Setup</p>
+                        <div class="stage-metrics">
+                            <div class="metric">
+                                <span class="metric-value">17,700</span>
+                                <span>Registered Users</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">BDT 742K</span>
+                                <span>Budget (25%)</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">53.2%</span>
+                                <span>Conversion Rate</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stage-card">
+                        <h4>Stage 3: ENGAGEMENT</h4>
+                        <p>Feature Usage & Community Building</p>
+                        <div class="stage-metrics">
+                            <div class="metric">
+                                <span class="metric-value">2,400</span>
+                                <span>Peak Active Users</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">BDT 594K</span>
+                                <span>Budget (20%)</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">12+ min</span>
+                                <span>Session Duration</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stage-card">
+                        <h4>Stage 4: RETENTION</h4>
+                        <p>Long-term Usage & Loyalty</p>
+                        <div class="stage-metrics">
+                            <div class="metric">
+                                <span class="metric-value">83%</span>
+                                <span>Avg Retention</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">BDT 297K</span>
+                                <span>Budget (10%)</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">85%</span>
+                                <span>Day 1 Retention</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stage-card">
+                        <h4>Stage 5: REQUEST</h4>
+                        <p>Revenue Generation & Monetization</p>
+                        <div class="stage-metrics">
+                            <div class="metric">
+                                <span class="metric-value">3,112</span>
+                                <span>Subscriptions</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">BDT 149K</span>
+                                <span>Budget (5%)</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">130%</span>
+                                <span>Subscription Rate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Channel Strategy Breakdown</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Channel</th>
+                                <th>Budget (BDT)</th>
+                                <th>Expected Downloads</th>
+                                <th>CPA (BDT)</th>
+                                <th>ROI Efficiency</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Facebook/Meta Ads</td>
+                                <td>500,000</td>
+                                <td>14,000</td>
+                                <td>36</td>
+                                <td>High</td>
+                            </tr>
+                            <tr>
+                                <td>Field Campaigns</td>
+                                <td>400,000</td>
+                                <td>12,650</td>
+                                <td>32</td>
+                                <td>Highest</td>
+                            </tr>
+                            <tr>
+                                <td>TikTok/Video Content</td>
+                                <td>200,000</td>
+                                <td>4,350</td>
+                                <td>46</td>
+                                <td>Medium</td>
+                            </tr>
+                            <tr>
+                                <td>Branding Collateral</td>
+                                <td>90,000</td>
+                                <td>2,250</td>
+                                <td>40</td>
+                                <td>Medium-High</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Targets & Metrics Section -->
+            <section class="content-section" id="targets">
+                <h2>Monthly Targets & Key Metrics</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>App Downloads</th>
+                                <th>Registered Users</th>
+                                <th>Active Users</th>
+                                <th>Advisory Subscriptions</th>
+                                <th>Retention Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Aug 2025</td><td>1,237</td><td>600</td><td>200</td><td>60</td><td>82%</td></tr>
+                            <tr><td>Sep 2025</td><td>1,856</td><td>950</td><td>500</td><td>140</td><td>83%</td></tr>
+                            <tr><td>Oct 2025</td><td>2,474</td><td>1,300</td><td>800</td><td>195</td><td>84%</td></tr>
+                            <tr><td>Nov 2025</td><td>3,093</td><td>1,650</td><td>1,000</td><td>330</td><td>85%</td></tr>
+                            <tr><td>Dec 2025</td><td>3,402</td><td>1,800</td><td>1,200</td><td>270</td><td>84%</td></tr>
+                            <tr><td>Jan 2026</td><td>2,320</td><td>1,200</td><td>1,400</td><td>120</td><td>80%</td></tr>
+                            <tr><td>Feb 2026</td><td>2,629</td><td>1,350</td><td>1,650</td><td>135</td><td>81%</td></tr>
+                            <tr><td>Mar 2026</td><td>3,248</td><td>1,700</td><td>1,800</td><td>255</td><td>83%</td></tr>
+                            <tr><td>Apr 2026</td><td>4,021</td><td>2,100</td><td>2,000</td><td>420</td><td>85%</td></tr>
+                            <tr><td>May 2026</td><td>4,330</td><td>2,250</td><td>2,200</td><td>562</td><td>85%</td></tr>
+                            <tr><td>Jun 2026</td><td>4,640</td><td>2,400</td><td>2,400</td><td>600</td><td>86%</td></tr>
+                            <tr style="font-weight: bold; background: #f0f8ff;"><td>TOTAL</td><td>33,250</td><td>17,700</td><td>-</td><td>3,112</td><td>83% Avg</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Key Product Conversion Metrics</h3>
+                <div class="chart-container">
+                    <ul>
+                        <li><strong>App → Registration:</strong> 53.2%</li>
+                        <li><strong>Registration → Active Users:</strong> 13.6%</li>
+                        <li><strong>Registration → Subscription:</strong> 17.6%</li>
+                        <li><strong>Active Users → Subscription:</strong> 130%</li>
+                        <li><strong>App → Subscription:</strong> 9.4%</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- District Strategy Section -->
+            <section class="content-section" id="districts">
+                <h2>District-wise Implementation Strategy</h2>
+                <div class="district-grid">
+                    <div class="district-card">
+                        <div class="district-name">Bogura (Sajahanpur)</div>
+                        <div class="district-target">5,985 downloads</div>
+                        <p>18% of total • Priority Score: 0.88</p>
+                        <p>Field Team: 2 dedicated advisors</p>
+                        <p>Marketing Budget: BDT 535K</p>
+                    </div>
+                    <div class="district-card">
+                        <div class="district-name">Jashore</div>
+                        <div class="district-target">5,320 downloads</div>
+                        <p>16% of total • Historical High Performance</p>
+                        <p>Strategy: Leverage existing user base</p>
+                    </div>
+                    <div class="district-card">
+                        <div class="district-name">Pabna & Natore</div>
+                        <div class="district-target">4,988 downloads</div>
+                        <p>15% of total • Combined Strategy</p>
+                        <p>Joint campaigns and shared resources</p>
+                    </div>
+                    <div class="district-card">
+                        <div class="district-name">Rajshahi</div>
+                        <div class="district-target">4,323 downloads</div>
+                        <p>13% of total • Digital-first approach</p>
+                        <p>Selective field presence</p>
+                    </div>
+                    <div class="district-card">
+                        <div class="district-name">Sirajganj</div>
+                        <div class="district-target">3,990 downloads</div>
+                        <p>12% of total • Medium priority</p>
+                    </div>
+                    <div class="district-card">
+                        <div class="district-name">Jamalpur</div>
+                        <div class="district-target">3,325 downloads</div>
+                        <p>10% of total • Medium priority</p>
+                    </div>
+                </div>
+
+                <h3>Regional Distribution</h3>
+                <div class="chart-container">
+                    <p><strong>Top 4 districts:</strong> 62% of total downloads</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 62%;"></div>
+                    </div>
+                    <p><strong>Medium districts:</strong> 30% of total downloads</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 30%;"></div>
+                    </div>
+                    <p><strong>Lower priority districts:</strong> 8% of total downloads</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 8%;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Budget & ROI Section -->
+            <section class="content-section" id="budget">
+                <h2>Budget Allocation & ROI Analysis</h2>
+                
+                <div class="table-container">
+                    <h3>Total Investment Breakdown</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stage</th>
+                                <th>Budget (BDT)</th>
+                                <th>Percentage</th>
+                                <th>Primary Objective</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>REACH</td><td>1,188,000</td><td>40%</td><td>Download Acquisition</td></tr>
+                            <tr><td>ACTIVATION</td><td>742,500</td><td>25%</td><td>User Registration</td></tr>
+                            <tr><td>ENGAGEMENT</td><td>594,000</td><td>20%</td><td>Feature Adoption</td></tr>
+                            <tr><td>RETENTION</td><td>297,000</td><td>10%</td><td>User Loyalty</td></tr>
+                            <tr><td>REQUEST</td><td>148,500</td><td>5%</td><td>Revenue Generation</td></tr>
+                            <tr style="font-weight: bold; background: #f0f8ff;"><td>TOTAL</td><td>2,970,000</td><td>100%</td><td>Complete Funnel</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Customer Acquisition Cost Analysis</h3>
+                <div class="chart-container">
+                    <p><strong>Cost Per Download:</strong> BDT 89</p>
+                    <p><strong>Cost Per Registered User:</strong> BDT 168</p>
+                    <p><strong>Cost Per Active User (Final):</strong> BDT 1,238</p>
+                </div>
+
+                <h3>Customer Lifetime Value & ROI</h3>
+                <div class="chart-container">
+                    <ul>
+                        <li><strong>Loan Interest Revenue:</strong> BDT 2,500 per customer</li>
+                        <li><strong>Advisory Subscription:</strong> BDT 1,000 per customer annually</li>
+                        <li><strong>Transaction Fees:</strong> BDT 500 per customer annually</li>
+                        <li><strong>Partnership Revenue:</strong> BDT 300 per customer annually</li>
+                        <li><strong>Total LTV:</strong> BDT 3,500 per active customer</li>
+                    </ul>
+                    
+                    <h4>LTV/CAC Analysis</h4>
+                    <p><strong>LTV/CAC Ratio:</strong> 2.8:1 (Healthy ratio, above 2.5:1 benchmark)</p>
+                    <p><strong>Payback Period:</strong> 4.2 months</p>
+                    <p><strong>Year 1 ROI:</strong> 119%</p>
+                </div>
+            </section>
+
+            <!-- Timeline Section -->
+            <section class="content-section" id="timeline">
+                <h2>Implementation Timeline</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Phase</th>
+                                <th>Period</th>
+                                <th>Budget (BDT)</th>
+                                <th>Target Downloads</th>
+                                <th>Key Activities</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Foundation</td>
+                                <td>Aug 2025</td>
+                                <td>200,000</td>
+                                <td>1,237</td>
+                                <td>Launch event, initial campaigns, field team deployment</td>
+                            </tr>
+                            <tr>
+                                <td>Expansion</td>
+                                <td>Sep 2025</td>
+                                <td>233,000</td>
+                                <td>1,856</td>
+                                <td>Multi-district expansion, bKash integration</td>
+                            </tr>
+                            <tr>
+                                <td>Growth</td>
+                                <td>Oct-Nov 2025</td>
+                                <td>556,000</td>
+                                <td>5,567</td>
+                                <td>Peak advertising, all districts active, gamification</td>
+                            </tr>
+                            <tr>
+                                <td>Optimization</td>
+                                <td>Dec 2025-Feb 2026</td>
+                                <td>835,000</td>
+                                <td>8,351</td>
+                                <td>AgriLearn platform, quality improvement</td>
+                            </tr>
+                            <tr>
+                                <td>Peak Performance</td>
+                                <td>Mar-Jun 2026</td>
+                                <td>1,624,000</td>
+                                <td>15,239</td>
+                                <td>Referral program, community competitions</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Risk Analysis Section -->
+            <section class="content-section" id="risks">
+                <h2>Risk Assessment & Mitigation</h2>
+                
+                <h3>High-Risk Factors</h3>
+                <div style="margin-bottom: 2rem;">
+                    <h4>1. Conversion Rate Maintenance <span class="risk-level risk-high">High Risk</span></h4>
+                    <p><strong>Risk:</strong> Maintaining 53.2% registration rate</p>
+                    <p><strong>Impact:</strong> Reduced registered user base</p>
+                    <p><strong>Mitigation:</strong> Intensive onboarding optimization, field support</p>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <h4>2. Active User Growth Sustainability <span class="risk-level risk-high">High Risk</span></h4>
+                    <p><strong>Risk:</strong> Achieving 200 → 2,400 active user progression</p>
+                    <p><strong>Impact:</strong> Missing engagement targets</p>
+                    <p><strong>Mitigation:</strong> Continuous content creation, gamification, community building</p>
+                </div>
+
+                <h3>Medium-Risk Factors</h3>
+                <div style="margin-bottom: 2rem;">
+                    <h4>3. Budget Efficiency <span class="risk-level risk-medium">Medium Risk</span></h4>
+                    <p><strong>Risk:</strong> Higher than expected CPA</p>
+                    <p><strong>Impact:</strong> Budget overrun</p>
+                    <p><strong>Mitigation:</strong> Real-time campaign optimization, channel reallocation</p>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <h4>4. Seasonal Variations <span class="risk-level risk-medium">Medium Risk</span></h4>
+                    <p><strong>Risk:</strong> Usage fluctuations during farming seasons</p>
+                    <p><strong>Impact:</strong> Retention rate variations</p>
+                    <p><strong>Mitigation:</strong> Year-round content, non-seasonal features</p>
+                </div>
+
+                <h3>Low-Risk Factors</h3>
+                <div style="margin-bottom: 2rem;">
+                    <h4>5. Competition Intensification <span class="risk-level risk-low">Low Risk</span></h4>
+                    <p><strong>Risk:</strong> New agricultural apps entering market</p>
+                    <p><strong>Impact:</strong> Increased customer acquisition cost</p>
+                    <p><strong>Mitigation:</strong> Strong brand differentiation, first-mover advantage</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update active nav link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Animate progress bars when they come into view
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+                const targetWidth = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = targetWidth;
+                }, 500);
+            });
+        }
+
+        // Initialize animations on page load
+        window.addEventListener('load', () => {
+            setTimeout(animateProgressBars, 1000);
+        });
+
+        // Re-animate when switching sections
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Animate progress bars in the new section
+            setTimeout(animateProgressBars, 300);
+        }
+    </script>
+</body>
+</html>
